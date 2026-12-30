@@ -1,342 +1,375 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TzStudio — Catálogo de Banners y Diseños Digitales</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="description" content="TzStudio: diseño gráfico, banners y contenido digital premium para marcas que quieren destacar.">
+  <title>TzStudio | Diseño digital que destaca</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#0A0A0A',
-            carbon: '#141414',
-            slateDark: '#1F1F1F',
-            gold: '#D4AF37',
-            goldBright: '#FACC15',
-            goldSoft: '#E5C158',
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #0A0A0A; }
-    .gradient-gold {
-      background: linear-gradient(90deg, #D4AF37, #FACC15, #D4AF37);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    :root{
+      --bg:#09090b;
+      --panel:#121215;
+      --panel2:#18181b;
+      --line:#27272a;
+      --gold:#d4af37;
+      --gold2:#facc15;
     }
-    .card-glow:hover {
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.22);
-      border-color: #D4AF37;
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:#f4f4f5;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    h1,h2,h3,.brand{font-family:Manrope,sans-serif}
+    .gold-text{
+      background:linear-gradient(100deg,#facc15 0%,#d4af37 45%,#fef08a 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent
     }
-    .btn-gold {
-      background: linear-gradient(135deg, #D4AF37 0%, #FACC15 100%);
-      color: #0A0A0A;
+    .glass{
+      background:rgba(18,18,21,.78);
+      backdrop-filter:blur(16px);
+      border:1px solid rgba(250,204,21,.12)
     }
-    .btn-gold:hover {
-      filter: brightness(1.08);
-      box-shadow: 0 0 20px rgba(250, 204, 21, 0.35);
+    .gold-btn{
+      background:linear-gradient(135deg,#facc15,#d4af37);
+      color:#09090b;font-weight:800;transition:.25s
+    }
+    .gold-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 30px rgba(212,175,55,.32);
+      filter:brightness(1.06)
+    }
+    .outline-btn{
+      border:1px solid #3f3f46;
+      background:#141417;transition:.25s
+    }
+    .outline-btn:hover{
+      border-color:var(--gold);
+      background:#1c1c21;
+      color:#facc15
+    }
+    .product-card{
+      background:linear-gradient(145deg,#151518,#0f0f12);
+      border:1px solid var(--line);
+      transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease
+    }
+    .product-card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(212,175,55,.75);
+      box-shadow:0 20px 45px rgba(0,0,0,.65),0 0 28px rgba(212,175,55,.14)
+    }
+    .spark{
+      position:fixed;z-index:100;pointer-events:none;
+      width:6px;height:6px;border-radius:50%;
+      background:#fef08a;
+      box-shadow:0 0 8px 2px #facc15,0 0 18px #d4af37;
+      animation:sparkOut .7s ease-out forwards
+    }
+    @keyframes sparkOut{
+      0%{opacity:1;transform:translate(0,0) scale(1)}
+      100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.05)}
+    }
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .filter.active{background:linear-gradient(135deg,#facc15,#d4af37);color:#09090b;border-color:transparent;font-weight:800}
+    #modal{display:none}
+    #modal.open{display:flex}
+    .faq-item[open] .faq-icon{transform:rotate(45deg);color:#facc15}
+    .faq-icon{transition:transform .25s ease}
+    @keyframes softPulse{
+      0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.45)}
+      50%{box-shadow:0 0 0 12px rgba(250,204,21,0)}
+    }
+    .wa-float{animation:softPulse 2.6s infinite}
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+      .spark{display:none}
     }
   </style>
 </head>
-<body class="bg-obsidian text-zinc-100 min-h-screen flex flex-col">
+<body>
+  <!-- Cambia el número de WhatsApp en WHATSAPP_NUMBER, al final del archivo. -->
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/85 border-b border-zinc-800/90">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 font-extrabold text-xl tracking-tight group">
-        <!-- Logo SVG provisional (TzStudio) -->
-        <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="40" height="40" rx="10" fill="#141414" stroke="url(#goldGrad)" stroke-width="2"/>
-          <path d="M9 14H22M15.5 14V27" stroke="#FACC15" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M21 20H31L21 27H31" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-xl">
+    <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5">
+      <a href="#inicio" class="brand flex items-center gap-3 text-xl font-extrabold tracking-tight group">
+        <!-- Logo SVG geométrico TzStudio -->
+        <svg class="h-10 w-10 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="41" height="41" rx="11" fill="#121215" stroke="url(#tzGold)" stroke-width="2"/>
+          <path d="M10 15H24M17 15V30" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/>
+          <path d="M23 21H34L23 30H34" stroke="#D4AF37" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="33" cy="14" r="2" fill="#FACC15"/>
           <defs>
-            <linearGradient id="goldGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#D4AF37"/>
-              <stop offset="1" stop-color="#FACC15"/>
+            <linearGradient id="tzGold" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FACC15"/>
+              <stop offset="0.55" stop-color="#D4AF37"/>
+              <stop offset="1" stop-color="#FEF08A"/>
             </linearGradient>
           </defs>
         </svg>
-        <span class="text-white">Tz<span class="gradient-gold">Studio</span></span>
+        <span>Tz<span class="gold-text">Studio</span></span>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
-        <a href="#catalogo" class="hover:text-goldBright transition">Catálogo</a>
-        <a href="#paquetes" class="hover:text-goldBright transition">Paquetes</a>
-        <a href="#contacto" class="hover:text-goldBright transition">Contacto</a>
+      <nav class="hidden items-center gap-8 text-sm font-semibold text-zinc-300 md:flex">
+        <a class="transition hover:text-yellow-300" href="#inicio">Inicio</a>
+        <a class="transition hover:text-yellow-300" href="#productos">Productos</a>
+        <a class="transition hover:text-yellow-300" href="#combos">Combos</a>
+        <a class="transition hover:text-yellow-300" href="#informacion">Información</a>
+        <a class="transition hover:text-yellow-300" href="#faq">FAQ</a>
       </nav>
-      <a id="nav-whatsapp" href="https://wa.me/573000000000?text=Hola%20TzStudio,%20quiero%20cotizar%20un%20dise%C3%B1o" target="_blank" rel="noopener noreferrer"
-         class="btn-gold text-sm font-bold px-5 py-2 rounded-full transition">
-        Cotizar por WhatsApp
-      </a>
+      <div class="flex items-center gap-2">
+        <a id="navContact" class="gold-btn rounded-full px-5 py-2.5 text-sm" href="#">Hablemos</a>
+        <button id="menuBtn" class="rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2 text-lg md:hidden" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      </div>
     </div>
+    <nav id="mobileNav" class="hidden border-t border-zinc-800 bg-[#0d0d10] px-5 py-4 md:hidden">
+      <div class="mx-auto flex max-w-7xl flex-col gap-4 text-sm font-semibold text-zinc-200">
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#combos">Combos</a>
+        <a href="#informacion">Información</a>
+        <a href="#faq">Preguntas frecuentes</a>
+      </div>
+    </nav>
   </header>
 
-  <!-- Hero -->
-  <section class="relative overflow-hidden py-20 sm:py-28 border-b border-zinc-900">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.16),_transparent_60%)] pointer-events-none"></div>
-    <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
-      <span class="inline-block px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-carbon border border-gold/40 text-goldBright mb-6">
-        Catálogo Oficial • TzStudio
-      </span>
-      <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight mb-6 text-white">
-        Banners y diseños que <span class="gradient-gold">convierten miradas en clientes</span>
-      </h1>
-      <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto mb-9">
-        Explora nuestros productos digitales, plantillas y diseños personalizados con acabado premium para redes sociales, publicidad y streaming.
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="#catalogo" class="btn-gold font-bold px-7 py-3 rounded-full transition">
-          Ver Catálogo
-        </a>
-        <a href="#paquetes" class="bg-carbon hover:bg-slateDark border border-zinc-700 hover:border-gold/60 text-zinc-200 font-semibold px-7 py-3 rounded-full transition">
-          Ver Precios
-        </a>
-      </div>
-    </div>
-  </section>
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="relative isolate overflow-hidden border-b border-zinc-900">
+      <div class="pointer-events-none absolute inset-0 -z-10" style="background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.18),transparent 58%),radial-gradient(ellipse at 88% 72%,rgba(250,204,21,.08),transparent 42%)"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-[1.15fr_.85fr] md:py-28">
+        <div class="reveal">
+          <span class="mb-6 inline-flex items-center gap-2 rounded-full border border-yellow-400/25 bg-yellow-400/5 px-4 py-1.5 text-xs font-bold uppercase tracking-[.18em] text-yellow-300">
+            <span class="h-2 w-2 rounded-full bg-yellow-400 shadow-[0_0_8px_#facc15]"></span> Creatividad con propósito
+          </span>
+          <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl">
+            Diseños que hacen que tu marca <span class="gold-text">se vea diferente.</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-lg leading-8 text-zinc-400">
+            Creamos piezas visuales profesionales para negocios, redes sociales y proyectos digitales. Una imagen clara, atractiva y coherente genera confianza y ventas.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href="#productos" class="gold-btn rounded-full px-7 py-3.5">Explorar productos <span aria-hidden="true">↗</span></a>
+            <a href="#combos" class="outline-btn rounded-full px-7 py-3.5 font-bold text-zinc-100">Ver combos</a>
+          </div>
+          <div class="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-zinc-800/80 pt-6 text-sm text-zinc-400">
+            <span><span class="text-yellow-300">✦</span> Diseño personalizado</span>
+            <span><span class="text-yellow-300">✓</span> Atención directa</span>
+            <span><span class="text-yellow-300">◈</span> Entrega digital rápida</span>
+          </div>
+        </div>
 
-  <!-- Catálogo / Galería -->
-  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Productos <span class="text-gold">Destacados</span></h2>
-        <p class="text-zinc-400 text-sm mt-1">Haz clic en cualquier diseño para verlo en pantalla completa y pedirlo.</p>
+        <div class="reveal relative">
+          <div class="absolute -inset-5 rounded-[2rem] bg-yellow-400/10 blur-3xl"></div>
+          <div class="glass relative rounded-[2rem] p-4 shadow-2xl">
+            <div class="rounded-2xl border border-zinc-800 bg-[#0b0b0e] p-5">
+              <div class="mb-5 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-widest text-zinc-500">Creative studio / 01</span>
+                <span class="text-xs font-semibold text-yellow-300">● Disponible</span>
+              </div>
+              <div class="flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-xl border border-zinc-800/80 p-6" style="background:radial-gradient(circle at 82% 18%,rgba(250,204,21,.28),transparent 38%),linear-gradient(135deg,#1d1d22,#09090b)">
+                <span class="text-xs font-bold uppercase tracking-[.25em] text-yellow-300">Tu marca, tu estilo</span>
+                <div>
+                  <div class="text-4xl font-black leading-tight sm:text-5xl text-white">MAKE<br><span class="gold-text">IT BOLD.</span></div>
+                  <div class="mt-4 h-1 w-16 rounded bg-gradient-to-r from-yellow-300 to-amber-600"></div>
+                </div>
+                <span class="text-xs tracking-widest text-zinc-400">DISEÑO • IDENTIDAD • IMPACTO</span>
+              </div>
+              <div class="mt-5 flex items-center justify-between">
+                <div>
+                  <p class="font-bold text-white">Ideas que conectan</p>
+                  <p class="mt-0.5 text-xs text-zinc-500">Acabado premium en negro &amp; dorado</p>
+                </div>
+                <span class="rounded-full border border-yellow-400/30 bg-yellow-400/10 px-3 py-1 text-xs font-bold text-yellow-300">TZ STUDIO</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <!-- Filtros -->
-      <div id="filters" class="flex flex-wrap gap-2">
-        <button data-cat="todos" class="filter-btn active px-4 py-1.5 rounded-full text-sm font-bold bg-gold text-obsidian transition">Todos</button>
-        <button data-cat="redes" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-carbon text-zinc-300 border border-zinc-800 hover:border-gold/60 transition">Redes Sociales</button>
-        <button data-cat="ads" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-carbon text-zinc-300 border border-zinc-800 hover:border-gold/60 transition">Publicidad / Ads</button>
-        <button data-cat="gaming" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-carbon text-zinc-300 border border-zinc-800 hover:border-gold/60 transition">Gaming / Streaming</button>
-        <button data-cat="web" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-carbon text-zinc-300 border border-zinc-800 hover:border-gold/60 transition">Web</button>
-      </div>
-    </div>
+    </section>
 
-    <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Tarjetas generadas desde el arreglo productos -->
-    </div>
+    <!-- Catálogo con buscador -->
+    <section id="productos" class="mx-auto max-w-7xl px-5 py-20">
+      <div class="reveal mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[.2em] text-yellow-300">Catálogo digital</p>
+          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Nuestros <span class="gold-text">productos</span></h2>
+          <p class="mt-2 text-zinc-400">Explora, busca por palabra clave y solicita tu cotización en un clic.</p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="relative">
+            <input id="searchInput" type="search" placeholder="Buscar diseño..." aria-label="Buscar producto"
+                   class="w-full sm:w-56 rounded-full border border-zinc-800 bg-[#121215] py-2 pl-4 pr-9 text-sm text-zinc-100 placeholder-zinc-500 focus:border-yellow-400/70 focus:outline-none">
+            <span class="pointer-events-none absolute right-3 top-2.5 text-xs text-zinc-500">⌕</span>
+          </div>
+          <div id="filters" class="flex flex-wrap gap-2">
+            <button class="filter active rounded-full border border-zinc-800 px-4 py-1.5 text-xs" data-cat="todos">Todos</button>
+            <button class="filter rounded-full border border-zinc-800 px-4 py-1.5 text-xs text-zinc-300" data-cat="redes">Redes</button>
+            <button class="filter rounded-full border border-zinc-800 px-4 py-1.5 text-xs text-zinc-300" data-cat="ads">Publicidad</button>
+            <button class="filter rounded-full border border-zinc-800 px-4 py-1.5 text-xs text-zinc-300" data-cat="gaming">Gaming</button>
+            <button class="filter rounded-full border border-zinc-800 px-4 py-1.5 text-xs text-zinc-300" data-cat="web">Web</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="gallery" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <p id="emptyState" class="hidden py-12 text-center text-sm text-zinc-500">No encontramos productos que coincidan con tu búsqueda.</p>
+    </section>
+
+    <!-- Combos -->
+    <section id="combos" class="border-y border-zinc-900 bg-[#0d0d10] py-20">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="reveal mx-auto mb-12 max-w-2xl text-center">
+          <p class="text-xs font-extrabold uppercase tracking-[.2em] text-yellow-300">Planes y soluciones</p>
+          <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Combos para <span class="gold-text">cada etapa</span></h2>
+          <p class="mt-3 text-zinc-400">Opciones para comenzar, impulsar una campaña o mantener activa tu marca.</p>
+        </div>
+        <div class="grid gap-6 md:grid-cols-3">
+          <article class="product-card reveal flex flex-col rounded-2xl p-7">
+            <span class="text-xs font-bold uppercase tracking-widest text-zinc-400">Para comenzar</span>
+            <h3 class="mt-3 text-xl font-extrabold">Esencial</h3>
+            <p class="mt-2 text-sm text-zinc-400">Una pieza bien diseñada para comunicar tu idea.</p>
+            <p class="my-6 text-3xl font-extrabold text-white">$15 <span class="text-sm font-medium text-zinc-500">USD</span></p>
+            <ul class="mb-8 flex-1 space-y-3 text-sm text-zinc-300">
+              <li><span class="text-yellow-300">✓</span> 1 banner en alta resolución</li>
+              <li><span class="text-yellow-300">✓</span> 2 rondas de ajustes</li>
+              <li><span class="text-yellow-300">✓</span> Entrega PNG o JPG</li>
+            </ul>
+            <a class="outline-btn rounded-xl py-3 text-center text-sm font-bold" data-plan="Esencial" href="#">Elegir Esencial</a>
+          </article>
+
+          <article class="product-card reveal relative flex flex-col rounded-2xl border-yellow-400/60 p-7 shadow-[0_0_35px_rgba(212,175,55,.12)]">
+            <span class="absolute -top-3 right-6 rounded-full bg-gradient-to-r from-yellow-300 to-amber-500 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-black">Recomendado</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-yellow-300">Para crecer</span>
+            <h3 class="mt-3 text-xl font-extrabold text-white">Pro Pack</h3>
+            <p class="mt-2 text-sm text-zinc-400">Contenido coordinado para tus campañas.</p>
+            <p class="my-6 text-3xl font-extrabold text-white">$39 <span class="text-sm font-medium text-zinc-500">USD</span></p>
+            <ul class="mb-8 flex-1 space-y-3 text-sm text-zinc-200">
+              <li><span class="text-yellow-300">✓</span> 3 piezas personalizadas</li>
+              <li><span class="text-yellow-300">✓</span> Adaptación a feed e historias</li>
+              <li><span class="text-yellow-300">✓</span> Ajustes durante el proceso</li>
+              <li><span class="text-yellow-300">✓</span> Entrega prioritaria acordada</li>
+            </ul>
+            <a class="gold-btn rounded-xl py-3 text-center text-sm" data-plan="Pro Pack" href="#">Elegir Pro Pack</a>
+          </article>
+
+          <article class="product-card reveal flex flex-col rounded-2xl p-7">
+            <span class="text-xs font-bold uppercase tracking-widest text-zinc-400">Presencia constante</span>
+            <h3 class="mt-3 text-xl font-extrabold">Mensual Studio</h3>
+            <p class="mt-2 text-sm text-zinc-400">Diseños recurrentes para mantener tu marca activa.</p>
+            <p class="my-6 text-3xl font-extrabold text-white">$95 <span class="text-sm font-medium text-zinc-500">USD/mes</span></p>
+            <ul class="mb-8 flex-1 space-y-3 text-sm text-zinc-300">
+              <li><span class="text-yellow-300">✓</span> 10 diseños al mes</li>
+              <li><span class="text-yellow-300">✓</span> Archivos editables incluidos</li>
+              <li><span class="text-yellow-300">✓</span> Atención directa por WhatsApp</li>
+            </ul>
+            <a class="outline-btn rounded-xl py-3 text-center text-sm font-bold" data-plan="Mensual Studio" href="#">Elegir Mensual</a>
+          </article>
+        </div>
+        <p class="mt-6 text-center text-xs text-zinc-500">Los precios y alcances pueden ajustarse según la complejidad del proyecto. Confirma disponibilidad antes de comprar.</p>
+      </div>
+    </section>
+
+    <!-- Información -->
+    <section id="informacion" class="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2 md:items-center">
+      <div class="reveal">
+        <p class="text-xs font-extrabold uppercase tracking-[.2em] text-yellow-300">Conoce el estudio</p>
+        <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">Diseño con intención. <span class="gold-text">Atención cercana.</span></h2>
+        <p class="mt-5 leading-8 text-zinc-400">En TzStudio convertimos ideas en piezas visuales que ayudan a comunicar mejor. Trabajamos con atención al detalle, claridad en cada etapa y soluciones adaptadas a la identidad de tu proyecto.</p>
+        <div class="mt-7 grid grid-cols-2 gap-4">
+          <div class="glass rounded-xl p-4"><p class="font-bold text-yellow-300">01 / Escuchamos</p><p class="mt-2 text-xs leading-5 text-zinc-400">Entendemos tu objetivo y estilo.</p></div>
+          <div class="glass rounded-xl p-4"><p class="font-bold text-yellow-300">02 / Diseñamos</p><p class="mt-2 text-xs leading-5 text-zinc-400">Creamos una propuesta visual.</p></div>
+          <div class="glass rounded-xl p-4"><p class="font-bold text-yellow-300">03 / Ajustamos</p><p class="mt-2 text-xs leading-5 text-zinc-400">Revisamos contigo los detalles.</p></div>
+          <div class="glass rounded-xl p-4"><p class="font-bold text-yellow-300">04 / Entregamos</p><p class="mt-2 text-xs leading-5 text-zinc-400">Recibes tus archivos digitales.</p></div>
+        </div>
+      </div>
+      <div class="reveal glass rounded-3xl p-8 sm:p-10">
+        <div class="mb-5 text-4xl text-yellow-300">✦</div>
+        <h3 class="text-2xl font-extrabold">¿Tienes una idea en mente?</h3>
+        <p class="mt-3 leading-7 text-zinc-400">Cuéntanos qué necesitas. Te orientamos sobre el formato, el estilo y la mejor opción para tu proyecto.</p>
+        <a id="infoContact" href="#" class="gold-btn mt-8 inline-flex rounded-full px-6 py-3">Contactar por WhatsApp ↗</a>
+        <p class="mt-5 text-xs text-zinc-500">Atención personalizada · Cotización antes de iniciar</p>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section id="faq" class="border-t border-zinc-900 bg-[#0d0d10] py-20">
+      <div class="mx-auto max-w-3xl px-5">
+        <div class="reveal text-center mb-10">
+          <p class="text-xs font-extrabold uppercase tracking-[.2em] text-yellow-300">Dudas rápidas</p>
+          <h2 class="mt-2 text-3xl font-extrabold">Preguntas <span class="gold-text">frecuentes</span></h2>
+        </div>
+        <div class="reveal space-y-3">
+          <details class="faq-item rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-zinc-100">
+              ¿Cuánto tiempo tarda la entrega de un diseño?
+              <span class="faq-icon text-xl text-zinc-400">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-6 text-zinc-400">Normalmente entre 24 y 48 horas hábiles para piezas individuales, dependiendo de la cola de trabajo y la complejidad.</p>
+          </details>
+          <details class="faq-item rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-zinc-100">
+              ¿Qué necesito enviarte para empezar?
+              <span class="faq-icon text-xl text-zinc-400">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-6 text-zinc-400">El texto principal, tus colores o logo (si ya los tienes), el tamaño o red social donde lo publicarás y cualquier referencia visual que te guste.</p>
+          </details>
+          <details class="faq-item rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-bold text-zinc-100">
+              ¿En qué formato recibo mis archivos?
+              <span class="faq-icon text-xl text-zinc-400">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-6 text-zinc-400">Entregamos en PNG o JPG en alta resolución listos para publicar. En el plan Mensual Studio también incluimos archivos editables.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Paquetes -->
-  <section id="paquetes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
-    <div class="text-center mb-12">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Paquetes de <span class="gradient-gold">Diseño</span></h2>
-      <p class="text-zinc-400 text-sm mt-2">Elige la opción que mejor se adapte a tu marca o negocio.</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-carbon border border-zinc-800 rounded-2xl p-6 flex flex-col hover:border-zinc-600 transition">
-        <h3 class="text-lg font-bold text-white">Básico</h3>
-        <p class="text-zinc-400 text-sm mt-1">Ideal para una promoción puntual.</p>
-        <div class="text-3xl font-black text-white my-5">$15 <span class="text-sm font-normal text-zinc-400">USD</span></div>
-        <ul class="text-sm text-zinc-300 space-y-2.5 mb-7 flex-1">
-          <li><span class="text-goldBright">•</span> 1 Banner en alta resolución</li>
-          <li><span class="text-goldBright">•</span> 2 rondas de cambios</li>
-          <li><span class="text-goldBright">•</span> Entrega en PNG / JPG</li>
-        </ul>
-        <a href="https://wa.me/573000000000?text=Hola%20TzStudio,%20me%20interesa%20el%20Paquete%20B%C3%A1sico" target="_blank" rel="noopener noreferrer"
-           class="w-full text-center bg-slateDark hover:bg-zinc-800 border border-zinc-700 text-white font-semibold py-2.5 rounded-xl transition">Pedir Básico</a>
-      </div>
-
-      <div class="bg-carbon border-2 border-gold rounded-2xl p-6 flex flex-col relative shadow-2xl shadow-gold/10">
-        <span class="absolute -top-3 right-5 bg-gradient-to-r from-gold to-goldBright text-obsidian text-xs font-black px-3 py-0.5 rounded-full uppercase tracking-wide">Más Popular</span>
-        <h3 class="text-lg font-bold text-goldBright">Pro Pack</h3>
-        <p class="text-zinc-400 text-sm mt-1">Para campañas en redes y anuncios.</p>
-        <div class="text-3xl font-black text-white my-5">$39 <span class="text-sm font-normal text-zinc-400">USD</span></div>
-        <ul class="text-sm text-zinc-200 space-y-2.5 mb-7 flex-1">
-          <li><span class="text-goldBright">•</span> 3 Banners / Piezas a medida</li>
-          <li><span class="text-goldBright">•</span> Adaptación feed + historias</li>
-          <li><span class="text-goldBright">•</span> Revisiones ilimitadas</li>
-          <li><span class="text-goldBright">•</span> Entrega prioritaria (24-48h)</li>
-        </ul>
-        <a href="https://wa.me/573000000000?text=Hola%20TzStudio,%20me%20interesa%20el%20Pro%20Pack" target="_blank" rel="noopener noreferrer"
-           class="btn-gold w-full text-center font-bold py-2.5 rounded-xl transition">Pedir Pro Pack</a>
-      </div>
-
-      <div class="bg-carbon border border-zinc-800 rounded-2xl p-6 flex flex-col hover:border-zinc-600 transition">
-        <h3 class="text-lg font-bold text-white">Mensual Studio</h3>
-        <p class="text-zinc-400 text-sm mt-1">Contenido constante para tu negocio.</p>
-        <div class="text-3xl font-black text-white my-5">$95 <span class="text-sm font-normal text-zinc-400">USD/mes</span></div>
-        <ul class="text-sm text-zinc-300 space-y-2.5 mb-7 flex-1">
-          <li><span class="text-goldBright">•</span> 10 Diseños mensuales</li>
-          <li><span class="text-goldBright">•</span> Archivos editables incluidos</li>
-          <li><span class="text-goldBright">•</span> Soporte directo por WhatsApp</li>
-        </ul>
-        <a href="https://wa.me/573000000000?text=Hola%20TzStudio,%20me%20interesa%20el%20Plan%20Mensual" target="_blank" rel="noopener noreferrer"
-           class="w-full text-center bg-slateDark hover:bg-zinc-800 border border-zinc-700 text-white font-semibold py-2.5 rounded-xl transition">Pedir Mensual</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contacto / Footer -->
-  <footer id="contacto" class="border-t border-zinc-800/90 bg-obsidian py-10 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-400">
-      <div>
-        <span class="font-bold text-white">Tz<span class="text-gold">Studio</span></span> © 2026 — Todos los derechos reservados.
-      </div>
-      <div class="flex items-center gap-6">
-        <a href="mailto:hola@tzstudio.com" class="hover:text-white transition">hola@tzstudio.com</a>
-        <a href="https://wa.me/573000000000" target="_blank" rel="noopener noreferrer" class="text-goldBright hover:text-gold font-semibold transition">WhatsApp Directo</a>
-      </div>
+  <footer class="border-t border-zinc-900 bg-[#070709]">
+    <div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-9 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+      <a href="#inicio" class="brand flex items-center gap-2 text-lg font-extrabold text-white">
+        <span class="h-2.5 w-2.5 rounded-full bg-yellow-400"></span>
+        <span>Tz<span class="gold-text">Studio</span></span>
+      </a>
+      <p>© <span id="year"></span> TzStudio. Todos los derechos reservados.</p>
+      <a id="footerContact" href="#" class="font-bold text-yellow-300 hover:text-white transition">WhatsApp directo ↗</a>
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-obsidian/92 backdrop-blur-sm items-center justify-center p-4">
-    <div class="relative max-w-4xl w-full bg-carbon border border-gold/40 rounded-2xl overflow-hidden shadow-2xl">
-      <button id="close-lightbox" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-obsidian/85 hover:bg-slateDark text-goldBright border border-zinc-700 flex items-center justify-center text-lg font-bold transition">×</button>
-      <div class="bg-obsidian flex items-center justify-center max-h-[65vh] overflow-hidden">
-        <img id="lb-img" src="" alt="" class="w-full h-full object-contain max-h-[65vh]">
-      </div>
-      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-zinc-800">
+  <!-- Botón flotante de WhatsApp -->
+  <a id="floatWa" href="#" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"
+     class="wa-float gold-btn fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full shadow-2xl">
+    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.67-1.4 1.28-1.93 1.36-.49.07-1.12.1-1.8-.11-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.55-1.16-2.96 0-1.41.74-2.1 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.57.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.28.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.28.38-.24.64-.14.26.09 1.67.79 1.96.93.29.14.48.21.55.33.07.12.07.69-.17 1.36z"/>
+    </svg>
+  </a>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 z-50 items-center justify-center bg-black/85 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-yellow-400/25 bg-[#121215] shadow-2xl">
+      <button id="closeModal" class="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full border border-zinc-700 bg-black/80 text-xl text-yellow-300 hover:bg-zinc-900" aria-label="Cerrar">×</button>
+      <img id="modalImage" class="max-h-[55vh] w-full bg-black object-contain" src="" alt="">
+      <div class="flex flex-col justify-between gap-4 border-t border-zinc-800 p-6 sm:flex-row sm:items-center">
         <div>
-          <span id="lb-cat" class="text-xs font-bold uppercase tracking-wider text-goldBright"></span>
-          <h3 id="lb-title" class="text-xl font-bold text-white mt-0.5"></h3>
-          <p id="lb-desc" class="text-zinc-400 text-sm mt-1"></p>
+          <p id="modalCategory" class="text-xs font-bold uppercase tracking-widest text-yellow-300"></p>
+          <h3 id="modalTitle" class="mt-1 text-xl font-extrabold text-white"></h3>
+          <p id="modalDescription" class="mt-2 text-sm text-zinc-400"></p>
         </div>
         <div class="flex items-center gap-4 shrink-0">
-          <span id="lb-price" class="text-2xl font-black text-gold"></span>
-          <a id="lb-buy" href="#" target="_blank" rel="noopener noreferrer"
-             class="btn-gold font-bold px-5 py-2.5 rounded-xl transition">
-            Lo quiero
-          </a>
+          <span id="modalPrice" class="text-xl font-extrabold text-yellow-300"></span>
+          <a id="modalBuy" href="#" target="_blank" rel="noopener noreferrer" class="gold-btn whitespace-nowrap rounded-xl px-5 py-3 text-sm">Solicitar ↗</a>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // Tu número de WhatsApp (código de país + número, sin espacios ni +)
+    // IMPORTANTE: reemplaza este número por tu WhatsApp con indicativo de país, sin + ni espacios.
     const WHATSAPP_NUMBER = "573000000000";
 
-    // Lista de productos de TzStudio
-    const productos = [
-      {
-        titulo: "Banner Promo Black Friday",
-        categoria: "ads",
-        etiqueta: "Publicidad / Ads",
-        precio: "$15 USD",
-        descripcion: "Diseño de alto impacto optimizado para campañas en Meta Ads y Google Display.",
-        imagen: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80"
-      },
-      {
-        titulo: "Portada Canal Gaming Neon",
-        categoria: "gaming",
-        etiqueta: "Gaming / Streaming",
-        precio: "$20 USD",
-        descripcion: "Banner estilo cyber para YouTube, Twitch o Kick con adaptación para móvil y TV.",
-        imagen: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1000&q=80"
-      },
-      {
-        titulo: "Pack Carrusel Lanzamiento",
-        categoria: "redes",
-        etiqueta: "Redes Sociales",
-        precio: "$25 USD",
-        descripcion: "Serie visual coherente para Instagram y Facebook lista para aumentar conversiones.",
-        imagen: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1000&q=80"
-      },
-      {
-        titulo: "Hero Banner E-commerce",
-        categoria: "web",
-        etiqueta: "Web",
-        precio: "$18 USD",
-        descripcion: "Encabezado principal limpio y moderno para tiendas online y landing pages.",
-        imagen: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1000&q=80"
-      },
-      {
-        titulo: "Anuncio Producto Flash",
-        categoria: "ads",
-        etiqueta: "Publicidad / Ads",
-        precio: "$15 USD",
-        descripcion: "Creatividad minimalista enfocada en resaltar producto, precio y llamado a la acción.",
-        imagen: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80"
-      },
-      {
-        titulo: "Plantilla Stories Ofertas",
-        categoria: "redes",
-        etiqueta: "Redes Sociales",
-        precio: "$12 USD",
-        descripcion: "Diseño vertical dinámico para destacar promociones diarias en WhatsApp e Instagram.",
-        imagen: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1000&q=80"
-      }
-    ];
-
-    const gallery = document.getElementById("gallery");
-    const lightbox = document.getElementById("lightbox");
-    const closeLb = document.getElementById("close-lightbox");
-
-    function renderGallery(filtro = "todos") {
-      gallery.innerHTML = "";
-      const items = filtro === "todos" ? productos : productos.filter(p => p.categoria === filtro);
-
-      items.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "card-glow group bg-carbon border border-zinc-800 rounded-2xl overflow-hidden cursor-pointer transition hover:-translate-y-1 flex flex-col";
-        card.innerHTML = `
-          <div class="relative aspect-[16/10] overflow-hidden bg-obsidian">
-            <img src="${item.imagen}" alt="${item.titulo}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-obsidian/85 backdrop-blur text-goldBright border border-gold/40">
-              ${item.etiqueta}
-            </span>
-          </div>
-          <div class="p-4 flex flex-col flex-1">
-            <h3 class="font-bold text-base text-white group-hover:text-goldBright transition">${item.titulo}</h3>
-            <p class="text-zinc-400 text-xs mt-1 line-clamp-2 flex-1">${item.descripcion}</p>
-            <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-800/80">
-              <span class="font-extrabold text-gold">${item.precio}</span>
-              <span class="text-xs font-bold text-goldBright group-hover:translate-x-0.5 transition">Ver detalle →</span>
-            </div>
-          </div>
-        `;
-        card.addEventListener("click", () => openLightbox(item));
-        gallery.appendChild(card);
-      });
-    }
-
-    function openLightbox(item) {
-      document.getElementById("lb-img").src = item.imagen;
-      document.getElementById("lb-img").alt = item.titulo;
-      document.getElementById("lb-cat").textContent = item.etiqueta;
-      document.getElementById("lb-title").textContent = item.titulo;
-      document.getElementById("lb-desc").textContent = item.descripcion;
-      document.getElementById("lb-price").textContent = item.precio;
-      const msg = encodeURIComponent(`Hola TzStudio, me interesa el producto: ${item.titulo} (${item.precio})`);
-      document.getElementById("lb-buy").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-      lightbox.classList.remove("hidden");
-      lightbox.classList.add("flex");
-    }
-
-    function closeLightbox() {
-      lightbox.classList.add("hidden");
-      lightbox.classList.remove("flex");
-    }
-
-    closeLb.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
-    });
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => {
-          b.classList.remove("bg-gold", "text-obsidian", "font-bold");
-          b.classList.add("bg-carbon", "text-zinc-300", "border", "border-zinc-800", "font-medium");
-        });
-        btn.classList.add("bg-gold", "text-obsidian", "font-bold");
-        btn.classList.remove("bg-carbon", "text-zinc-300", "border", "border-zinc-800", "font-medium");
-        renderGallery(btn.dataset.cat);
-      });
-    });
-
-    renderGallery();
-  </script>
-</body>
-</html>
+    const products = [
+      {title:"Banner Promo Black Friday",cat:"ads",label:"Publicidad / Ads",price:"$15 USD",description:"Diseño de alto impacto para campañas y promociones digitales.",image:"https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80"},
+      {title:"Portada Canal Gaming Neon",cat:"gaming",label:"Gaming / Streaming",price:"$20 USD",description:"Banner estilo cyber para YouTube, Twitch o Kick.",image:"https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1000&q=80"},
+      {title:"Pack Carrusel Lanzamiento",cat:"redes",label:"Redes sociales",price:"$25 USD",description:"Serie visual coherente para Instagram y Facebook.",image:"https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1000&q=80"},
+      {title:"Hero Banner E-commerce",cat:"web",label:"Diseño web",price:"$18 USD",description:"Encabezado moderno para tiendas online y páginas web.",image:"
