@@ -7,58 +7,94 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0A',
+            carbon: '#141414',
+            slateDark: '#1F1F1F',
+            gold: '#D4AF37',
+            goldBright: '#FACC15',
+            goldSoft: '#E5C158',
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .gradient-text {
-      background: linear-gradient(90deg, #a78bfa, #22d3ee);
+    body { font-family: 'Inter', sans-serif; background-color: #0A0A0A; }
+    .gradient-gold {
+      background: linear-gradient(90deg, #D4AF37, #FACC15, #D4AF37);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .card-glow:hover {
-      box-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.22);
+      border-color: #D4AF37;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #FACC15 100%);
+      color: #0A0A0A;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.35);
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+<body class="bg-obsidian text-zinc-100 min-h-screen flex flex-col">
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/85 border-b border-zinc-800/90">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2 font-extrabold text-xl tracking-tight">
-        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center text-slate-950 font-black text-sm">TZ</span>
-        <span>Tz<span class="gradient-text">Studio</span></span>
+      <a href="#" class="flex items-center gap-2.5 font-extrabold text-xl tracking-tight group">
+        <!-- Logo SVG provisional (TzStudio) -->
+        <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="#141414" stroke="url(#goldGrad)" stroke-width="2"/>
+          <path d="M9 14H22M15.5 14V27" stroke="#FACC15" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M21 20H31L21 27H31" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#D4AF37"/>
+              <stop offset="1" stop-color="#FACC15"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="text-white">Tz<span class="gradient-gold">Studio</span></span>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="#catalogo" class="hover:text-white transition">Catálogo</a>
-        <a href="#paquetes" class="hover:text-white transition">Paquetes</a>
-        <a href="#contacto" class="hover:text-white transition">Contacto</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+        <a href="#catalogo" class="hover:text-goldBright transition">Catálogo</a>
+        <a href="#paquetes" class="hover:text-goldBright transition">Paquetes</a>
+        <a href="#contacto" class="hover:text-goldBright transition">Contacto</a>
       </nav>
       <a id="nav-whatsapp" href="https://wa.me/573000000000?text=Hola%20TzStudio,%20quiero%20cotizar%20un%20dise%C3%B1o" target="_blank" rel="noopener noreferrer"
-         class="bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold px-4 py-2 rounded-full transition">
+         class="btn-gold text-sm font-bold px-5 py-2 rounded-full transition">
         Cotizar por WhatsApp
       </a>
     </div>
   </header>
 
   <!-- Hero -->
-  <section class="relative overflow-hidden py-20 sm:py-28">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(124,58,237,0.18),_transparent_55%)] pointer-events-none"></div>
+  <section class="relative overflow-hidden py-20 sm:py-28 border-b border-zinc-900">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.16),_transparent_60%)] pointer-events-none"></div>
     <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
-      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-slate-900 border border-slate-700 text-cyan-300 mb-5">
+      <span class="inline-block px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-carbon border border-gold/40 text-goldBright mb-6">
         Catálogo Oficial • TzStudio
       </span>
-      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight mb-6">
-        Banners y diseños que <span class="gradient-text">convierten miradas en clientes</span>
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight mb-6 text-white">
+        Banners y diseños que <span class="gradient-gold">convierten miradas en clientes</span>
       </h1>
-      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mb-8">
-        Explora nuestros productos digitales, plantillas y diseños personalizados para redes sociales, publicidad y streaming.
+      <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto mb-9">
+        Explora nuestros productos digitales, plantillas y diseños personalizados con acabado premium para redes sociales, publicidad y streaming.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="#catalogo" class="bg-gradient-to-r from-violet-600 to-cyan-500 hover:opacity-90 text-white font-semibold px-6 py-3 rounded-full transition shadow-lg shadow-violet-600/20">
+        <a href="#catalogo" class="btn-gold font-bold px-7 py-3 rounded-full transition">
           Ver Catálogo
         </a>
-        <a href="#paquetes" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold px-6 py-3 rounded-full transition">
+        <a href="#paquetes" class="bg-carbon hover:bg-slateDark border border-zinc-700 hover:border-gold/60 text-zinc-200 font-semibold px-7 py-3 rounded-full transition">
           Ver Precios
         </a>
       </div>
@@ -66,19 +102,19 @@
   </section>
 
   <!-- Catálogo / Galería -->
-  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-1 w-full">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
       <div>
-        <h2 class="text-2xl sm:text-3xl font-bold">Productos Destacados</h2>
-        <p class="text-slate-400 text-sm mt-1">Haz clic en cualquier diseño para verlo en pantalla completa y pedirlo.</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Productos <span class="text-gold">Destacados</span></h2>
+        <p class="text-zinc-400 text-sm mt-1">Haz clic en cualquier diseño para verlo en pantalla completa y pedirlo.</p>
       </div>
       <!-- Filtros -->
       <div id="filters" class="flex flex-wrap gap-2">
-        <button data-cat="todos" class="filter-btn active px-4 py-1.5 rounded-full text-sm font-medium bg-violet-600 text-white transition">Todos</button>
-        <button data-cat="redes" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition">Redes Sociales</button>
-        <button data-cat="ads" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition">Publicidad / Ads</button>
-        <button data-cat="gaming" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition">Gaming / Streaming</button>
-        <button data-cat="web" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition">Web</button>
+        <button data-cat="todos" class="filter-btn active px-4 py-1.5 rounded-full text-sm font-bold bg-gold text-obsidian transition">Todos</button>
+        <button data-cat="redes" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-carbon text-zinc-300 border border-zinc-800 hover:border-gold/60 transition">Redes Sociales</button>
+        <button data-cat="ads" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-carbon text-zinc-300 border border-zinc-800 hover:border-gold/60 transition">Publicidad / Ads</button>
+        <button data-cat="gaming" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-carbon text-zinc-300 border border-zinc-800 hover:border-gold/60 transition">Gaming / Streaming</button>
+        <button data-cat="web" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-carbon text-zinc-300 border border-zinc-800 hover:border-gold/60 transition">Web</button>
       </div>
     </div>
 
@@ -90,83 +126,83 @@
   <!-- Paquetes -->
   <section id="paquetes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
     <div class="text-center mb-12">
-      <h2 class="text-2xl sm:text-3xl font-bold">Paquetes de Diseño</h2>
-      <p class="text-slate-400 text-sm mt-2">Elige la opción que mejor se adapte a tu marca o negocio.</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Paquetes de <span class="gradient-gold">Diseño</span></h2>
+      <p class="text-zinc-400 text-sm mt-2">Elige la opción que mejor se adapte a tu marca o negocio.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 flex flex-col">
-        <h3 class="text-lg font-bold">Básico</h3>
-        <p class="text-slate-400 text-sm mt-1">Ideal para una promoción puntual.</p>
-        <div class="text-3xl font-extrabold my-5">$15 <span class="text-sm font-normal text-slate-400">USD</span></div>
-        <ul class="text-sm text-slate-300 space-y-2 mb-6 flex-1">
-          <li>• 1 Banner en alta resolución</li>
-          <li>• 2 rondas de cambios</li>
-          <li>• Entrega en PNG / JPG</li>
+      <div class="bg-carbon border border-zinc-800 rounded-2xl p-6 flex flex-col hover:border-zinc-600 transition">
+        <h3 class="text-lg font-bold text-white">Básico</h3>
+        <p class="text-zinc-400 text-sm mt-1">Ideal para una promoción puntual.</p>
+        <div class="text-3xl font-black text-white my-5">$15 <span class="text-sm font-normal text-zinc-400">USD</span></div>
+        <ul class="text-sm text-zinc-300 space-y-2.5 mb-7 flex-1">
+          <li><span class="text-goldBright">•</span> 1 Banner en alta resolución</li>
+          <li><span class="text-goldBright">•</span> 2 rondas de cambios</li>
+          <li><span class="text-goldBright">•</span> Entrega en PNG / JPG</li>
         </ul>
         <a href="https://wa.me/573000000000?text=Hola%20TzStudio,%20me%20interesa%20el%20Paquete%20B%C3%A1sico" target="_blank" rel="noopener noreferrer"
-           class="w-full text-center bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2.5 rounded-xl transition">Pedir Básico</a>
+           class="w-full text-center bg-slateDark hover:bg-zinc-800 border border-zinc-700 text-white font-semibold py-2.5 rounded-xl transition">Pedir Básico</a>
       </div>
 
-      <div class="bg-slate-900 border-2 border-violet-500 rounded-2xl p-6 flex flex-col relative shadow-xl shadow-violet-900/20">
-        <span class="absolute -top-3 right-5 bg-gradient-to-r from-violet-500 to-cyan-400 text-slate-950 text-xs font-bold px-3 py-0.5 rounded-full">Más Popular</span>
-        <h3 class="text-lg font-bold">Pro Pack</h3>
-        <p class="text-slate-400 text-sm mt-1">Para campañas en redes y anuncios.</p>
-        <div class="text-3xl font-extrabold my-5">$39 <span class="text-sm font-normal text-slate-400">USD</span></div>
-        <ul class="text-sm text-slate-300 space-y-2 mb-6 flex-1">
-          <li>• 3 Banners / Piezas a medida</li>
-          <li>• Adaptación feed + historias</li>
-          <li>• Revisiones ilimitadas</li>
-          <li>• Entrega prioritaria (24-48h)</li>
+      <div class="bg-carbon border-2 border-gold rounded-2xl p-6 flex flex-col relative shadow-2xl shadow-gold/10">
+        <span class="absolute -top-3 right-5 bg-gradient-to-r from-gold to-goldBright text-obsidian text-xs font-black px-3 py-0.5 rounded-full uppercase tracking-wide">Más Popular</span>
+        <h3 class="text-lg font-bold text-goldBright">Pro Pack</h3>
+        <p class="text-zinc-400 text-sm mt-1">Para campañas en redes y anuncios.</p>
+        <div class="text-3xl font-black text-white my-5">$39 <span class="text-sm font-normal text-zinc-400">USD</span></div>
+        <ul class="text-sm text-zinc-200 space-y-2.5 mb-7 flex-1">
+          <li><span class="text-goldBright">•</span> 3 Banners / Piezas a medida</li>
+          <li><span class="text-goldBright">•</span> Adaptación feed + historias</li>
+          <li><span class="text-goldBright">•</span> Revisiones ilimitadas</li>
+          <li><span class="text-goldBright">•</span> Entrega prioritaria (24-48h)</li>
         </ul>
         <a href="https://wa.me/573000000000?text=Hola%20TzStudio,%20me%20interesa%20el%20Pro%20Pack" target="_blank" rel="noopener noreferrer"
-           class="w-full text-center bg-gradient-to-r from-violet-600 to-cyan-500 hover:opacity-90 text-white font-semibold py-2.5 rounded-xl transition">Pedir Pro Pack</a>
+           class="btn-gold w-full text-center font-bold py-2.5 rounded-xl transition">Pedir Pro Pack</a>
       </div>
 
-      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 flex flex-col">
-        <h3 class="text-lg font-bold">Mensual Studio</h3>
-        <p class="text-slate-400 text-sm mt-1">Contenido constante para tu negocio.</p>
-        <div class="text-3xl font-extrabold my-5">$95 <span class="text-sm font-normal text-slate-400">USD/mes</span></div>
-        <ul class="text-sm text-slate-300 space-y-2 mb-6 flex-1">
-          <li>• 10 Diseños mensuales</li>
-          <li>• Archivos editables incluidos</li>
-          <li>• Soporte directo por WhatsApp</li>
+      <div class="bg-carbon border border-zinc-800 rounded-2xl p-6 flex flex-col hover:border-zinc-600 transition">
+        <h3 class="text-lg font-bold text-white">Mensual Studio</h3>
+        <p class="text-zinc-400 text-sm mt-1">Contenido constante para tu negocio.</p>
+        <div class="text-3xl font-black text-white my-5">$95 <span class="text-sm font-normal text-zinc-400">USD/mes</span></div>
+        <ul class="text-sm text-zinc-300 space-y-2.5 mb-7 flex-1">
+          <li><span class="text-goldBright">•</span> 10 Diseños mensuales</li>
+          <li><span class="text-goldBright">•</span> Archivos editables incluidos</li>
+          <li><span class="text-goldBright">•</span> Soporte directo por WhatsApp</li>
         </ul>
         <a href="https://wa.me/573000000000?text=Hola%20TzStudio,%20me%20interesa%20el%20Plan%20Mensual" target="_blank" rel="noopener noreferrer"
-           class="w-full text-center bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2.5 rounded-xl transition">Pedir Mensual</a>
+           class="w-full text-center bg-slateDark hover:bg-zinc-800 border border-zinc-700 text-white font-semibold py-2.5 rounded-xl transition">Pedir Mensual</a>
       </div>
     </div>
   </section>
 
   <!-- Contacto / Footer -->
-  <footer id="contacto" class="border-t border-slate-800/80 bg-slate-950 py-10 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+  <footer id="contacto" class="border-t border-zinc-800/90 bg-obsidian py-10 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-400">
       <div>
-        <span class="font-bold text-white">TzStudio</span> © 2026 — Todos los derechos reservados.
+        <span class="font-bold text-white">Tz<span class="text-gold">Studio</span></span> © 2026 — Todos los derechos reservados.
       </div>
-      <div class="flex items-center gap-5">
+      <div class="flex items-center gap-6">
         <a href="mailto:hola@tzstudio.com" class="hover:text-white transition">hola@tzstudio.com</a>
-        <a href="https://wa.me/573000000000" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 font-medium transition">WhatsApp Directo</a>
+        <a href="https://wa.me/573000000000" target="_blank" rel="noopener noreferrer" class="text-goldBright hover:text-gold font-semibold transition">WhatsApp Directo</a>
       </div>
     </div>
   </footer>
 
   <!-- Lightbox Modal -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm items-center justify-center p-4">
-    <div class="relative max-w-4xl w-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
-      <button id="close-lightbox" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-950/80 hover:bg-slate-800 text-white flex items-center justify-center text-lg font-bold transition">×</button>
-      <div class="bg-slate-950 flex items-center justify-center max-h-[65vh] overflow-hidden">
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-obsidian/92 backdrop-blur-sm items-center justify-center p-4">
+    <div class="relative max-w-4xl w-full bg-carbon border border-gold/40 rounded-2xl overflow-hidden shadow-2xl">
+      <button id="close-lightbox" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-obsidian/85 hover:bg-slateDark text-goldBright border border-zinc-700 flex items-center justify-center text-lg font-bold transition">×</button>
+      <div class="bg-obsidian flex items-center justify-center max-h-[65vh] overflow-hidden">
         <img id="lb-img" src="" alt="" class="w-full h-full object-contain max-h-[65vh]">
       </div>
-      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-zinc-800">
         <div>
-          <span id="lb-cat" class="text-xs font-semibold uppercase tracking-wider text-cyan-400"></span>
+          <span id="lb-cat" class="text-xs font-bold uppercase tracking-wider text-goldBright"></span>
           <h3 id="lb-title" class="text-xl font-bold text-white mt-0.5"></h3>
-          <p id="lb-desc" class="text-slate-400 text-sm mt-1"></p>
+          <p id="lb-desc" class="text-zinc-400 text-sm mt-1"></p>
         </div>
         <div class="flex items-center gap-4 shrink-0">
-          <span id="lb-price" class="text-2xl font-extrabold text-white"></span>
+          <span id="lb-price" class="text-2xl font-black text-gold"></span>
           <a id="lb-buy" href="#" target="_blank" rel="noopener noreferrer"
-             class="bg-violet-600 hover:bg-violet-500 text-white font-semibold px-5 py-2.5 rounded-xl transition">
+             class="btn-gold font-bold px-5 py-2.5 rounded-xl transition">
             Lo quiero
           </a>
         </div>
@@ -175,10 +211,10 @@
   </div>
 
   <script>
-    // Edita tu número de WhatsApp aquí (código de país + número, sin espacios ni +)
+    // Tu número de WhatsApp (código de país + número, sin espacios ni +)
     const WHATSAPP_NUMBER = "573000000000";
 
-    // Lista de productos de TzStudio: agrega aquí cada nuevo producto que subas a GitHub
+    // Lista de productos de TzStudio
     const productos = [
       {
         titulo: "Banner Promo Black Friday",
@@ -240,20 +276,20 @@
 
       items.forEach(item => {
         const card = document.createElement("article");
-        card.className = "card-glow group bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden cursor-pointer transition hover:-translate-y-1 flex flex-col";
+        card.className = "card-glow group bg-carbon border border-zinc-800 rounded-2xl overflow-hidden cursor-pointer transition hover:-translate-y-1 flex flex-col";
         card.innerHTML = `
-          <div class="relative aspect-[16/10] overflow-hidden bg-slate-950">
+          <div class="relative aspect-[16/10] overflow-hidden bg-obsidian">
             <img src="${item.imagen}" alt="${item.titulo}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-950/80 backdrop-blur text-cyan-300 border border-slate-700/70">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-obsidian/85 backdrop-blur text-goldBright border border-gold/40">
               ${item.etiqueta}
             </span>
           </div>
           <div class="p-4 flex flex-col flex-1">
-            <h3 class="font-bold text-base text-white group-hover:text-violet-300 transition">${item.titulo}</h3>
-            <p class="text-slate-400 text-xs mt-1 line-clamp-2 flex-1">${item.descripcion}</p>
-            <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-800/80">
-              <span class="font-extrabold text-white">${item.precio}</span>
-              <span class="text-xs font-semibold text-violet-400 group-hover:translate-x-0.5 transition">Ver detalle →</span>
+            <h3 class="font-bold text-base text-white group-hover:text-goldBright transition">${item.titulo}</h3>
+            <p class="text-zinc-400 text-xs mt-1 line-clamp-2 flex-1">${item.descripcion}</p>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-zinc-800/80">
+              <span class="font-extrabold text-gold">${item.precio}</span>
+              <span class="text-xs font-bold text-goldBright group-hover:translate-x-0.5 transition">Ver detalle →</span>
             </div>
           </div>
         `;
@@ -291,11 +327,11 @@
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach(b => {
-          b.classList.remove("bg-violet-600", "text-white");
-          b.classList.add("bg-slate-900", "text-slate-300", "border", "border-slate-800");
+          b.classList.remove("bg-gold", "text-obsidian", "font-bold");
+          b.classList.add("bg-carbon", "text-zinc-300", "border", "border-zinc-800", "font-medium");
         });
-        btn.classList.add("bg-violet-600", "text-white");
-        btn.classList.remove("bg-slate-900", "text-slate-300", "border", "border-slate-800");
+        btn.classList.add("bg-gold", "text-obsidian", "font-bold");
+        btn.classList.remove("bg-carbon", "text-zinc-300", "border", "border-zinc-800", "font-medium");
         renderGallery(btn.dataset.cat);
       });
     });
